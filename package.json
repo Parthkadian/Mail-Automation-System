@@ -1,0 +1,30 @@
+{
+  "name": "mailengine-scheduler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MailEngine - Enterprise Email Scheduling System with BullMQ, Redis, MySQL, Prisma, Next.js, and Ethereal SMTP",
+  "workspaces": [
+    "apps/backend",
+    "apps/frontend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "dev:backend": "npm run dev --workspace=apps/backend",
+    "dev:frontend": "npm run dev --workspace=apps/frontend",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "prisma:generate": "npm run prisma:generate --workspace=apps/backend",
+    "prisma:validate": "npm run prisma:validate --workspace=apps/backend",
+    "prisma:migrate": "npm run prisma:migrate --workspace=apps/backend",
+    "prisma:push": "npm run prisma:push --workspace=apps/backend",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "verify:restart-safety": "ts-node scripts/verify-restart-safety.ts",
+    "verify:1000-load": "ts-node scripts/verify-1000-load.ts"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}

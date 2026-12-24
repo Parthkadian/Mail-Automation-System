@@ -1,0 +1,34 @@
+{
+  "name": "MailEngine Node.js 20",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-20-bookworm",
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "README.md",
+        "package.json"
+      ]
+    },
+    "vscode": {
+      "settings": {},
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "Prisma.prisma",
+        "bradlc.vscode-tailwindcss"
+      ]
+    }
+  },
+  "postCreateCommand": "npm install && npm run prisma:generate",
+  "portsAttributes": {
+    "3000": {
+      "label": "MailEngine Frontend (Next.js)",
+      "onAutoForward": "openPreview"
+    },
+    "3001": {
+      "label": "MailEngine Backend (Express API)"
+    }
+  },
+  "forwardPorts": [
+    3000,
+    3001
+  ]
+}
